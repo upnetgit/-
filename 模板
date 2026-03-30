@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title> 简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #d9e6d9; /* 外围浅绿背景 */
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.4;
+            padding: 20px;
+        }
+
+        .resume-card {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #f5faf5; /* 卡片主体浅绿背景 */
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* 深绿色头部（渐变绿） */
+        .dark-header {
+            background: linear-gradient(135deg, #1a4a2a 0%, #0e3a1c 100%);
+            padding: 20px 28px 18px 28px;
+            color: #f0f3f8;
+            position: relative;
+        }
+        .dark-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4c9e5c, #2c6e3c, #4c9e5c);
+        }
+
+        .header-flex {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .avatar {
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .info {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #fff, #c8e6c8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 0;
+            margin-bottom: 8px;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0 12px 0;
+        }
+
+        .contact-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .job-target {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 30px;
+            padding: 5px 14px;
+            display: inline-block;
+            font-size: 0.8rem;
+            color: #f0f7f0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .light-body {
+            padding: 20px 28px 24px 28px;
+        }
+
+        /* 章节标题：深绿色 */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 16px 0 8px 0;
+            padding-left: 10px;
+            color: #1a4a2a;
+            border-left: 5px solid #2c6e3c;
+        }
+
+        .edu-item {
+            background: #eef5ee;
+            border-radius: 16px;
+            padding: 12px 18px;
+            margin-bottom: 12px;
+            border-left: 3px solid #2c6e3c;
+        }
+
+        .edu-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a4a2a;
+            margin-bottom: 2px;
+        }
+
+        .edu-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            color: #4a6b4a;
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed #c8ddc8;
+            padding-bottom: 4px;
+        }
+
+        .course-list {
+            color: #2c5e2c;
+            font-size: 0.82rem;
+        }
+
+        .summary {
+            background: #eef5ee;
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin: 12px 0 6px 0;
+            font-size: 0.85rem;
+            border-left: 3px solid #2c6e3c;
+        }
+
+        .summary ul {
+            margin-left: 16px;
+        }
+
+        .summary li {
+            margin-bottom: 4px;
+        }
+
+        /* 项目条目 */
+        .project-item {
+            margin-bottom: 14px;
+            border-left: 3px solid #8ab88a;
+            padding-left: 16px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .project-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a5e2a;
+        }
+
+        .project-date {
+            font-size: 0.7rem;
+            background: #c8e0c8;
+            padding: 2px 10px;
+            border-radius: 30px;
+            color: #2c6e3c;
+        }
+
+        .project-desc {
+            color: #2c5e2c;
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        /* 其他区域（技能、证书等） */
+        .other-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #eef5ee;
+            border-radius: 18px;
+            padding: 14px 20px;
+            margin-top: 12px;
+        }
+
+        .other-block {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .other-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1a4a2a;
+            margin-bottom: 10px;
+            border-left: 3px solid #2c6e3c;
+            padding-left: 10px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .skill-tag {
+            background: white;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            color: #1a5e2a;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* 技能进度条（绿色渐变） */
+        .skill-level {
+            margin-top: 6px;
+        }
+        .skill-level span {
+            display: block;
+            font-size: 0.7rem;
+            color: #4a6b4a;
+            margin-bottom: 2px;
+        }
+        .progress-bar {
+            background: #d0e0d0;
+            border-radius: 10px;
+            height: 6px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #2c6e3c, #4c9e5c);
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* 证书部分 */
+        .cert-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            color: #2c5e2c;
+        }
+
+        hr {
+            margin: 12px 0 8px;
+            border: none;
+            height: 2px;
+            background: #c8ddc8;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.6rem;
+            color: #8aa88a;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .dark-header, .light-body {
+                padding: 16px;
+            }
+            .name {
+                font-size: 1.8rem;
+            }
+            .header-flex {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .contact {
+                justify-content: center;
+            }
+        }
+
+        /* 打印样式：统一绿色系，保留深浅变化，确保一页内 */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .resume-card {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+                background: #f5faf5;
+            }
+            .dark-header {
+                background: #1a4a2a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                padding: 0.4cm 0.5cm 0.3cm 0.5cm;
+            }
+            .contact {
+                display: flex !important;
+            }
+            .contact-item {
+                background: #2a5a3a !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .job-target {
+                background: rgba(0, 0, 0, 0.25) !important;
+                color: #eef2ff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .name {
+                background: none !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .section-title {
+                color: #1a4a2a !important;
+                background: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .edu-item, .summary, .project-date, .other-grid, .skill-tag, hr, .progress-fill {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .avatar img {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .light-body {
+                padding: 0.2cm 0.5cm 0.3cm 0.5cm;
+            }
+            .section-title {
+                margin: 0.2cm 0 0.1cm 0;
+                font-size: 12pt;
+            }
+            .project-item {
+                margin-bottom: 0.2cm;
+            }
+            .project-desc {
+                font-size: 9pt;
+            }
+            .summary {
+                padding: 0.1cm 0.2cm;
+                margin: 0.1cm 0;
+            }
+            .other-grid {
+                padding: 0.1cm 0.2cm;
+                margin-top: 0.1cm;
+            }
+            /* 强制一页 */
+            body, .resume-card, .dark-header, .light-body {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="resume-card">
+    <div class="dark-header">
+        <div class="header-flex">
+            <div class="avatar">
+                <img src="本地图片位置.jpg" alt="头像照片">
+            </div>
+            <div class="info">
+                <div class="name">XXX</div>
+                <div class="contact">
+                    <span class="contact-item">📞 12345678999</span>
+                    <span class="contact-item">✉️ 1234567899@XX.com</span>
+                    <span class="contact-item">📍 XX</span>
+                    <span class="contact-item">🎂 20XX.XX</span>
+                    <span class="contact-item">🧑 XX</span>
+                    <span class="contact-item">🎓 XXXXX</span>
+                </div>
+                <div class="job-target">
+                    🏙️ 意向城市：XX，XXXX &nbsp;&nbsp;|&nbsp;
+                    💼 求职意向：XXXX，XXXXXX &nbsp;|&nbsp;
+                    💰 期望薪资：？k
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="light-body">
+        <div class="section-title">🎓 教育经历</div>
+        <div class="edu-item">
+            <div class="edu-title">XX大学</div>
+            <div class="edu-meta">
+                <span>“专业” · 本科 · XX学院</span>
+                <span>20XX.09 – 20XX.06</span>
+            </div>
+            <div class="course-list">📚 核心课程：XX（>=4）</div>
+        </div>
+
+        <div class="section-title">📌 个人总结</div>
+        <div class="summary">
+            <ul>
+                <li>✨ 学习能力:？？</li>
+                <li>🔬 创新性:？？</li>
+                <li>🤝 性格：？？</li>
+            </ul>
+        </div>
+	/*稍微修改可添加实习工作经历*/
+        <div class="section-title">🚀 项目经历</div>
+        <div class="project-item">
+            <div class="project-header">
+                <span class="project-name">？</span>
+                <span class="project-date">20XX.XX – 20XX.XX</span>
+            </div>
+            <div class="project-desc">介绍：？？</div>
+        </div>
+
+        <div class="section-title">✨ 专业技能</div>
+        <div class="other-grid">
+            <div class="other-block">
+                <div class="other-title">🛠️ XX设计类</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">XX</span><span class="skill-tag">XX</span><span class="skill-tag">XX</span>
+                    <span class="skill-tag">XX</span><span class="skill-tag">可多个</span>
+                </div>
+	/*最多4个*/
+                <div class="skill-level">
+                    <span>？？优势技能</span>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 80%"></div></div>
+                </div>
+
+            </div>
+            <div class="other-block">
+                <div class="other-title">📊 擅长内容</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">XX（可多个）</span>
+                </div>
+
+            </div>
+            <div class="other-block">
+                <div class="other-title">📜 证书与语言</div>
+                <div class="cert-item"><span>如：(英语四级)</span><span>通过</span></div>
+            </div>
+        </div>
+
+        <hr />
+        <div class="footer-note">🏸 ？？（兴趣爱好） | 更新于2026</div>
+    </div>
+</div>
+</body>
+</html>
